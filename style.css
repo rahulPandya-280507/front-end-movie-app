@@ -1,0 +1,160 @@
+/* ===============================
+   VARIABLES & CUSTOM PROPERTIES
+================================ */
+:root {
+    --bg-dark: #0f1320;
+    --bg-surface: #1a2538;
+    --accent: #00b4ff;
+    --text-main: #ffffff;
+    --text-muted: #9aa4bf;
+    --card-gradient: linear-gradient(145deg, #151f30, #0f1726);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-dark);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===============================
+   NAVBAR (Glassmorphism Effect)
+================================ */
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: rgba(19, 23, 32, 0.8);
+    backdrop-filter: blur(12px); /* Blurred background */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topnav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ===============================
+   SEARCH BAR
+================================ */
+.search-container form {
+    display: flex;
+    align-items: center;
+    width: 320px;
+    height: 40px;
+    padding: 0 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.search-container form:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0, 180, 255, 0.15);
+}
+
+.search-container input {
+    all: unset;
+    width: 100%;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+/* ===============================
+   MOVIE GRID
+================================ */
+#section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 32px;
+    padding: 40px 5%;
+}
+
+/* ===============================
+   MOVIE CARD
+================================ */
+.card {
+    background: var(--card-gradient);
+    border-radius: 16px;
+    padding: 12px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: var(--bg-surface);
+    transition: var(--transition);
+    display: block; /* Removes bottom whitespace */
+}
+
+.card:hover .thumbnail {
+    filter: brightness(1.1);
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 12px;
+    color: #e2e8f0;
+    
+    /* Updated Section */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Older Webkit support */
+    line-clamp: 2;         /* Standard property */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 768px) {
+    .topnav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 1rem;
+    }
+
+    .search-container form {
+        width: 100%;
+    }
+
+    #section {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+        padding: 20px;
+    }
+}
